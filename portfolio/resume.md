@@ -26,7 +26,9 @@ title: Lebenslauf
 
 ### 5. Kontakt (contact.md)
 
-E-Mail, LinkedIn, GitHub, eventuell Kontaktformular oder Social Media.
+- **E-Mail**: yannick-basler@gmx.ch
+- **LinkedIn**: www.linkedin.com/in/yannick-basler
+- **GitHub**: https://github.com/Blackrose-1337
 
 ---
 
