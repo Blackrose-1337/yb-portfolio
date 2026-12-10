@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const { text, email, linkedin, github } = site.contact;
+const year = new Date().getFullYear();
+---
+<section id="kontakt" data-label="Kontakt" style="position:relative">
+  <div class="inner">
+    <p class="eyebrow reveal">05 · kontakt</p>
+    <h2 class="reveal">Kontakt aufnehmen</h2>
+    <p class="lead reveal">{text}</p>
+    <div class="btns reveal">
+      {email && <a class="btn primary" href={`mailto:${email}`}>E-Mail</a>}
+      <a class={email ? 'btn' : 'btn primary'} href={linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href={github} target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+  <footer>© {year} {site.name.first} {site.name.last}</footer>
+</section>

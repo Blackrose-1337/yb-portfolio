@@ -1,0 +1,15 @@
+---
+const items = [
+  { href: '#ueber', label: 'Über mich' },
+  { href: '#erfahrung', label: 'Erfahrung' },
+  { href: '#projekte', label: 'Projekte' },
+  { href: '#kenntnisse', label: 'Kenntnisse' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+---
+<header>
+  <a href="#start" class="logo" aria-label="Zum Anfang">yb<span>.</span>dev</a>
+  <nav aria-label="Abschnitte">
+    {items.map((i) => <a href={i.href}>{i.label}</a>)}
+  </nav>
+</header>

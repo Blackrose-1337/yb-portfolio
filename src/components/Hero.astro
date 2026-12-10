@@ -1,0 +1,20 @@
+---
+import Portrait from './Portrait.astro';
+import { site } from '../data/site';
+---
+<section id="start" data-label="Start" style="position:relative">
+  <div class="inner hero">
+    <div>
+      <p class="eyebrow reveal">// hallo, ich bin</p>
+      <h1 class="reveal">{site.name.first} <span class="grad">{site.name.last}</span></h1>
+      <p class="role reveal">{site.role}<span class="cursor"></span></p>
+      <p class="lead reveal">{site.intro}</p>
+      <div class="btns reveal">
+        <a class="btn primary" href="#projekte">Projekte ansehen</a>
+        <a class="btn" href="#kontakt">Kontakt</a>
+      </div>
+    </div>
+    <Portrait />
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>scroll</span><i></i></div>
+</section>
