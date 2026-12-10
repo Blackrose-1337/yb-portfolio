@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+const entries = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const items = await Promise.all(entries.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+---
+<section id="erfahrung" data-label="Erfahrung">
+  <div class="inner">
+    <p class="eyebrow reveal">02 · erfahrung</p>
+    <h2 class="reveal">Werdegang</h2>
+    <div class="timeline">
+      {items.map(({ role, company, period, Content }) => (
+        <div class="job reveal">
+          <span class="when">{period}</span>
+          <h3>{company ? `${role} · ${company}` : role}</h3>
+          <Content />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

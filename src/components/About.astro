@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+const { title, paragraphs, facts } = site.about;
+---
+<section id="ueber" data-label="Über mich">
+  <div class="inner about">
+    <div>
+      <p class="eyebrow reveal">01 · über mich</p>
+      <h2 class="reveal">{title}</h2>
+      {paragraphs.map((p) => <p class="reveal" set:html={p} />)}
+    </div>
+    <dl class="card facts reveal">
+      {facts.map((f) => (
+        <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+      ))}
+    </dl>
+  </div>
+</section>

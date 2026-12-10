@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const items = await Promise.all(entries.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+---
+<section id="projekte" data-label="Projekte">
+  <div class="inner">
+    <p class="eyebrow reveal">03 · projekte</p>
+    <h2 class="reveal">Ausgewählte Projekte</h2>
+    <div class="grid">
+      {items.map(({ title, context, period, tags, link, Content }) => (
+        <article class="card reveal">
+          <span class="meta">{context} · {period}</span>
+          <h3>{title}</h3>
+          <Content />
+          <div class="tags">{tags.map((t) => <span>{t}</span>)}</div>
+          {link && <a class="more" href={link} target="_blank" rel="noopener">Code ansehen →</a>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

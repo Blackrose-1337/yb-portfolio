@@ -1,0 +1,30 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { site } from '../data/site';
+
+const { file, mode, scale, x, y } = site.portrait;
+// Beim Build prüfen, ob das Bild existiert – sonst Platzhalter zeigen
+const exists = fs.existsSync(path.join(process.cwd(), 'public', file));
+const src = `${import.meta.env.BASE_URL}${file}`;
+const vars = `--portrait-scale:${scale};--portrait-x:${x};--portrait-y:${y}`;
+const alt = `${site.name.first} ${site.name.last}`;
+---
+<figure class="portrait reveal" data-mode={mode} style={vars}>
+  {exists ? (
+    <img src={src} alt={alt} loading="eager" decoding="async" />
+  ) : (
+    <div class="ph" role="img" aria-label="Platzhalter für Porträt">
+      <svg viewBox="0 0 200 220" aria-hidden="true">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#38bdf8" stop-opacity=".55" />
+            <stop offset="1" stop-color="#a78bfa" stop-opacity=".08" />
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="70" r="38" fill="url(#pg)" />
+        <path d="M20 220c0-55 36-92 80-92s80 37 80 92z" fill="url(#pg)" />
+      </svg>
+    </div>
+  )}
+</figure>
