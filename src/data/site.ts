@@ -49,7 +49,7 @@ export const site = {
 
   contact: {
     text: 'Am einfachsten erreichst du mich über LinkedIn oder per E-Mail.',
-    email: '', // z. B. 'name@example.ch' – leer = E-Mail-Button wird ausgeblendet
+    email: 'yannick-basler@gmx.ch', // leer = E-Mail-Button wird ausgeblendet
     linkedin: 'https://www.linkedin.com/in/yannick-basler/',
     github: 'https://github.com/Blackrose-1337',
   },
